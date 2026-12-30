@@ -5,14 +5,13 @@ function "Paro_Party"
 	SetFlag(TF_MENU_SELECT2, 0)
 	while(FLAG[TF_MENU_SELECT2] != 90 && FLAG[TF_MENU_SELECT2] != -1) // if close not selected or back button not pressed
 	{
-		SetFlag(TF_MENU_SELECT, 0) // counts active members
+		CallFunc("party:count_party", TF_MENU_SELECT) // counts active members
 		MenuReset()
 		MenuType(MENUTYPE_POPUP)
 		//--------------------------------------------------------------------------------------
 		
 		if(FLAG[SF_ADOL_JOINOK]) {
 			MenuAdd(10, "#2CAdol (Active)")
-			SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
 		}
 		else if(FLAG[SF_ADOL_JOINOKBK]) {
 			MenuAdd(11, "Adol (Inactive)")
@@ -20,7 +19,6 @@ function "Paro_Party"
 
 		if(FLAG[SF_LAXIA_JOINOK]) {
 			MenuAdd(20, "#2CLaxia (Active)")
-			SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
 		}
 		else if(FLAG[SF_LAXIA_JOINOKBK]) {
 			MenuAdd(21, "Laxia (Inactive)")
@@ -28,7 +26,6 @@ function "Paro_Party"
 
 		if(FLAG[SF_SAHAD_JOINOK]) {
 			MenuAdd(30, "#2CSahad (Active)")
-			SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
 		}
 		else if(FLAG[SF_SAHAD_JOINOKBK]) {
 			MenuAdd(31, "Sahad (Inactive)")
@@ -36,7 +33,6 @@ function "Paro_Party"
 
 		if(FLAG[SF_HUMMEL_JOINOK]) {
 			MenuAdd(40, "#2CHummel (Active)")
-			SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
 		}
 		else if(FLAG[SF_HUMMEL_JOINOKBK]) {
 			MenuAdd(41, "Hummel (Inactive)")
@@ -44,7 +40,6 @@ function "Paro_Party"
 
 		if(FLAG[SF_RICOTTA_JOINOK])	{
 			MenuAdd(50, "#2CRicotta (Active)")
-			SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
 		}
 		else if(FLAG[SF_RICOTTA_JOINOKBK]) {
 			MenuAdd(51, "Ricotta (Inactive)")
@@ -52,7 +47,6 @@ function "Paro_Party"
 
 		if(FLAG[SF_DANA_JOINOK]) {
 			MenuAdd(60, "#2CDana (Active)")
-			SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
 		}
 		else if(FLAG[SF_DANA_JOINOKBK]) {
 			MenuAdd(61, "Dana (Inactive)")
@@ -65,7 +59,6 @@ function "Paro_Party"
 		
 		if(FLAG[SF_DANA2_JOINOK]) {
 			MenuAdd(70, "#2CGratika (Active)")
-			SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
 		}
 		else if(FLAG[SF_DANA2_JOINOKBK]) {
 			MenuAdd(71, "Gratika (Inactive)")
@@ -78,7 +71,6 @@ function "Paro_Party"
 		
 		if(FLAG[SF_DANA3_JOINOK]) {
 			MenuAdd(80, "#2CLuminous (Active)")
-			SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
 		}
 		else if(FLAG[SF_DANA3_JOINOKBK]) {
 			MenuAdd(81, "Luminous (Inactive)")
@@ -1097,4 +1089,33 @@ function "checkLevel"
 	}
 }
 
+function "count_party"
+{
+	SetFlag( TF_MENU_SELECT, 0 )
+	// count current active party
+	if(FLAG[SF_ADOL_JOINOK]) {
+		SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
+	}
+	if(FLAG[SF_LAXIA_JOINOK]) {
+		SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
+	}
+	if(FLAG[SF_SAHAD_JOINOK]) {
+		SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
+	}
+	if(FLAG[SF_HUMMEL_JOINOK]) {
+		SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
+	}
+	if(FLAG[SF_RICOTTA_JOINOK])	{
+		SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
+	}
+	if(FLAG[SF_DANA_JOINOK]) {
+		SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
+	}
+	if(FLAG[SF_DANA2_JOINOK]) {
+		SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
+	}
+	if(FLAG[SF_DANA3_JOINOK]) {
+		SetFlag( TF_MENU_SELECT, (FLAG[TF_MENU_SELECT] + 1))
+	}
+}
 """

@@ -110,6 +110,7 @@ CREW_FLAGS = {
             SetFlag(SF_HUMMEL_JOINOK, 1)
             JoinParty(PARTY_HUMMEL)
         }
+        SetFlag(SF_HUMMEL_JOINED, 1)
         SetFlag(TF_MENU_SELECT, 0)    
     }
 
